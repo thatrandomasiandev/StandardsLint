@@ -1,0 +1,60 @@
+profile: nasa_npr
+agency: NASA
+description: NPR 7120.5 and NPR 8715.3 heritage thermal, comms, and autonomy thresholds
+rules:
+  thermal:
+    max_operating_temp_c:
+      max: 70
+      severity: blocker
+      message: "NASA NPR limits max operating temperature to 70 C for Class A avionics"
+    min_operating_temp_c:
+      min: -35
+      severity: major
+      message: "NASA NPR requires min operating temperature no lower than -35 C"
+    thermal_margin_pct:
+      min: 20
+      severity: major
+      message: "NASA NPR mandates >=20% thermal margin on flight hardware"
+    heat_dissipation_w:
+      max: 40
+      severity: info
+      message: "NASA heritage recommends <=40 W dissipation per LRU without active cooling"
+  latency:
+    max_latency_ms:
+      max: 250
+      severity: blocker
+      message: "NASA NPR critical command path must stay under 250 ms"
+    jitter_ms:
+      max: 25
+      severity: major
+      message: "NASA NPR jitter budget <=25 ms on safety-critical links"
+    deadline_miss_rate_ppm:
+      max: 1
+      severity: blocker
+      message: "NASA NPR allows <=1 ppm deadline miss rate on fault paths"
+  connector:
+    derating_factor:
+      min: 0.75
+      severity: blocker
+      message: "NASA NPR connector derating factor must be >=0.75"
+    pin_count:
+      min: 8
+      severity: info
+      message: "NASA heritage prefers >=8 pins for redundancy on power interfaces"
+    current_per_pin_a:
+      max: 1.5
+      severity: major
+      message: "NASA NPR limits current per pin to 1.5 A after derating"
+  autonomy:
+    handoff_timeout_s:
+      max: 20
+      severity: blocker
+      message: "NASA NPR autonomy handoff must complete within 20 s"
+    human_override_latency_s:
+      max: 5
+      severity: blocker
+      message: "NASA NPR human override must engage within 5 s"
+    fallback_mode:
+      allowed: ["safe_idle", "minimal_safe", "power_safe"]
+      severity: major
+      message: "NASA NPR fallback mode must be an approved safe state"

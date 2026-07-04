@@ -1,0 +1,60 @@
+profile: ecss
+agency: ESA
+description: ECSS-E-ST-20 and ECSS-Q-ST-30 interface discipline for European missions
+rules:
+  thermal:
+    max_operating_temp_c:
+      max: 75
+      severity: blocker
+      message: "ECSS limits max operating temperature to 75 C for EEE components"
+    min_operating_temp_c:
+      min: -40
+      severity: major
+      message: "ECSS requires qualification down to -40 C for LEO avionics"
+    thermal_margin_pct:
+      min: 15
+      severity: major
+      message: "ECSS mandates >=15% thermal margin at end-of-life"
+    heat_dissipation_w:
+      max: 50
+      severity: info
+      message: "ECSS heritage recommends <=50 W per module without dedicated radiator"
+  latency:
+    max_latency_ms:
+      max: 300
+      severity: blocker
+      message: "ECSS critical telemetry path must stay under 300 ms"
+    jitter_ms:
+      max: 40
+      severity: major
+      message: "ECSS jitter budget <=40 ms on monitored links"
+    deadline_miss_rate_ppm:
+      max: 5
+      severity: major
+      message: "ECSS allows <=5 ppm deadline miss rate on non-safety paths"
+  connector:
+    derating_factor:
+      min: 0.70
+      severity: major
+      message: "ECSS connector derating factor must be >=0.70"
+    pin_count:
+      min: 6
+      severity: info
+      message: "ECSS heritage prefers >=6 pins for harness segregation"
+    current_per_pin_a:
+      max: 2.0
+      severity: major
+      message: "ECSS limits current per pin to 2.0 A after derating"
+  autonomy:
+    handoff_timeout_s:
+      max: 30
+      severity: major
+      message: "ECSS autonomy handoff should complete within 30 s"
+    human_override_latency_s:
+      max: 8
+      severity: major
+      message: "ECSS human override should engage within 8 s"
+    fallback_mode:
+      allowed: ["safe_idle", "degraded_ops", "power_safe"]
+      severity: major
+      message: "ECSS fallback mode must be a documented safe state"

@@ -1,0 +1,19 @@
+name: Autonomy Handoff Interface
+subsystem: autonomy_supervisor
+latency:
+  max_latency_ms: 180
+  jitter_ms: 15
+autonomy:
+  handoff_timeout_s: 18
+  fallback_mode: safe_idle
+  human_override_latency_s: 4
+connector:
+  derating_factor: 0.80
+  pin_count: 12
+thermal:
+  max_operating_temp_c: 68
+  min_operating_temp_c: -35
+  thermal_margin_pct: 18
+metadata:
+  mode_graph: supervised_to_autonomous_v2
+  revision: "0.9"

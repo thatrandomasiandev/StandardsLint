@@ -1,0 +1,60 @@
+profile: jaxa_heritage
+agency: JAXA
+description: JAXA heritage ICD thresholds from HTV and SLIM avionics practice
+rules:
+  thermal:
+    max_operating_temp_c:
+      max: 80
+      severity: major
+      message: "JAXA heritage limits max operating temperature to 80 C"
+    min_operating_temp_c:
+      min: -30
+      severity: info
+      message: "JAXA heritage recommends min operating temperature no lower than -30 C"
+    thermal_margin_pct:
+      min: 10
+      severity: major
+      message: "JAXA heritage mandates >=10% thermal margin"
+    heat_dissipation_w:
+      max: 55
+      severity: info
+      message: "JAXA heritage recommends <=55 W dissipation per avionics box"
+  latency:
+    max_latency_ms:
+      max: 400
+      severity: major
+      message: "JAXA heritage command path should stay under 400 ms"
+    jitter_ms:
+      max: 50
+      severity: info
+      message: "JAXA heritage jitter budget <=50 ms on operational links"
+    deadline_miss_rate_ppm:
+      max: 10
+      severity: info
+      message: "JAXA heritage allows <=10 ppm deadline miss rate on routine paths"
+  connector:
+    derating_factor:
+      min: 0.65
+      severity: major
+      message: "JAXA heritage connector derating factor must be >=0.65"
+    pin_count:
+      min: 4
+      severity: info
+      message: "JAXA heritage prefers >=4 pins on signal interfaces"
+    current_per_pin_a:
+      max: 2.5
+      severity: info
+      message: "JAXA heritage limits current per pin to 2.5 A after derating"
+  autonomy:
+    handoff_timeout_s:
+      max: 45
+      severity: info
+      message: "JAXA heritage autonomy handoff should complete within 45 s"
+    human_override_latency_s:
+      max: 10
+      severity: info
+      message: "JAXA heritage human override should engage within 10 s"
+    fallback_mode:
+      allowed: ["safe_idle", "minimal_safe", "degraded_ops", "hold"]
+      severity: info
+      message: "JAXA heritage fallback mode must be a recognized safe state"

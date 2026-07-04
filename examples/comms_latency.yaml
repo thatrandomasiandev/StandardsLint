@@ -1,0 +1,16 @@
+name: Deep-Space Comms Latency Interface
+subsystem: comms_stack
+thermal:
+  max_operating_temp_c: 65
+  thermal_margin_pct: 22
+latency:
+  max_latency_ms: 220
+  jitter_ms: 18
+  deadline_miss_rate_ppm: 0.5
+connector:
+  derating_factor: 0.78
+  pin_count: 16
+  current_per_pin_a: 1.2
+metadata:
+  link: X-band proximity relay
+  revision: "1.0"
