@@ -18,6 +18,7 @@ class ProfileConflict:
     constraint_summary: str
     explanation: str
     severities: tuple[str, ...]
+    suggested_resolution: str
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -28,6 +29,7 @@ class ProfileConflict:
             "constraint_summary": self.constraint_summary,
             "explanation": self.explanation,
             "severities": list(self.severities),
+            "suggested_resolution": self.suggested_resolution,
         }
 
 
@@ -59,6 +61,7 @@ class ConflictExplainer:
             severities = tuple(f.severity.value for f in sorted(findings, key=lambda x: x.profile))
             constraints = "; ".join(f"{f.profile}: {f.expected}" for f in sorted(findings, key=lambda x: x.profile))
             explanation = self._build_explanation(section, field, findings)
+            suggested = self._suggest_resolution(section, field, findings)
             conflicts.append(
                 ProfileConflict(
                     section=section,
@@ -68,6 +71,7 @@ class ConflictExplainer:
                     constraint_summary=constraints,
                     explanation=explanation,
                     severities=severities,
+                    suggested_resolution=suggested,
                 )
             )
         return conflicts
@@ -109,6 +113,7 @@ class ConflictExplainer:
                     f"Agencies disagree on {section}.{field}. "
                     f"Tightest constraint wins for integration: {self._tightest(constraints)}."
                 )
+                suggested = self._suggest_resolution_from_constraints(section, field, constraints)
                 conflicts.append(
                     ProfileConflict(
                         section=section,
@@ -118,6 +123,7 @@ class ConflictExplainer:
                         constraint_summary=constraint_summary,
                         explanation=explanation,
                         severities=severities,
+                        suggested_resolution=suggested,
                     )
                 )
         return conflicts
@@ -165,3 +171,65 @@ class ConflictExplainer:
 
         profiles = ", ".join(sorted(by_profile))
         return f"Field {section}.{field} fails under {profiles} with incompatible constraints."
+
+    def _suggest_resolution(
+        self, section: str, field: str, findings: list[LintFinding]
+    ) -> str:
+        if section == "autonomy" and field == "fallback_mode":
+            return (
+                "Flag for joint safety-board review: agencies encode different "
+                "philosophies of degraded operation, not a numeric error. "
+                "Negotiate a shared fallback_mode from the intersection of allowed "
+                "states or document a mission-specific waiver."
+            )
+        if section == "thermal" and field == "max_operating_temp_c":
+            return (
+                "Adopt the stricter thermal ceiling (lowest max_operating_temp_c) "
+                "across partner agencies for the joint ICD."
+            )
+        if section == "latency" and field == "max_latency_ms":
+            return (
+                "Adopt the stricter latency budget (lowest max_latency_ms) on "
+                "safety-critical command paths."
+            )
+        if section == "connector" and field == "derating_factor":
+            return (
+                "Adopt the stricter connector derating (highest minimum "
+                "derating_factor) in harness design."
+            )
+        if section == "thermal" and field == "thermal_margin_pct":
+            return (
+                "Adopt the stricter thermal margin (highest minimum "
+                "thermal_margin_pct) at qualification."
+            )
+        if field.startswith("max_") or field.endswith("_ms") or field.endswith("_s"):
+            return (
+                f"Adopt the stricter bound on {section}.{field} (tightest max "
+                "across agency profiles)."
+            )
+        if field.startswith("min_") or "margin" in field or "derating" in field:
+            return (
+                f"Adopt the stricter bound on {section}.{field} (tightest min "
+                "across agency profiles)."
+            )
+        return (
+            f"Reconcile {section}.{field} in a joint ICD review; prefer the "
+            "stricter numeric constraint unless a partner documents heritage rationale."
+        )
+
+    def _suggest_resolution_from_constraints(
+        self,
+        section: str,
+        field: str,
+        constraints: list[tuple[str, str, str, Severity]],
+    ) -> str:
+        if section == "autonomy" and field == "fallback_mode":
+            return (
+                "Flag for waiver review: allowed fallback_mode sets differ by "
+                "design philosophy, not measurement error. No single numeric "
+                "winner; negotiate a joint safe state."
+            )
+        summary = self._tightest(constraints)
+        return (
+            f"Adopt the stricter agency constraint for integration: {summary}."
+        )

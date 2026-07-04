@@ -1,4 +1,9 @@
-"""Lint engine applying agency rule packs to interface specs."""
+"""Lint engine applying agency rule packs to interface specs.
+
+Built-in rule packs are illustrative heritage-style thresholds for GCSP portfolio
+demonstration. They are not verbatim reproductions of published agency standards.
+See README "Rule pack provenance" and each profile YAML header comment.
+"""
 
 from __future__ import annotations
 
@@ -12,7 +17,7 @@ import yaml
 from standardslint.parser import InterfaceSpec
 
 PROFILES_DIR = Path(__file__).parent / "profiles"
-BUILTIN_PROFILES = ("nasa_npr", "ecss", "jaxa_heritage")
+BUILTIN_PROFILES = ("nasa_npr", "ecss", "jaxa_heritage", "isro_heritage")
 
 
 class Severity(str, Enum):
