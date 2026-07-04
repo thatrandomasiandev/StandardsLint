@@ -1,0 +1,57 @@
+name: standardslint-example
+
+on:
+  pull_request:
+    paths:
+      - "examples/**"
+      - "profiles/**"
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+  push:
+    branches: [main, master]
+
+jobs:
+  lint-interface-specs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        spec:
+          - examples/rover_thermal.yaml
+          - examples/autonomy_handoff.yaml
+          - examples/comms_latency.yaml
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install StandardsLint
+        run: pip install -e ".[dev]"
+
+      - name: Run multi-profile lint on ${{ matrix.spec }}
+        run: |
+          standardslint lint --spec "${{ matrix.spec }}" --profiles all
+
+      - name: Surface cross-profile conflicts (joint review gate)
+        run: |
+          standardslint conflicts --spec "${{ matrix.spec }}" --profiles all
+
+      - name: Score proposal readiness
+        run: |
+          standardslint score --spec "${{ matrix.spec }}" --profiles all
+
+  test-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install and pytest
+        run: |
+          pip install -e ".[dev]"
+          pytest -q
