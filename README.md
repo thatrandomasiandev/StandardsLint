@@ -1,6 +1,8 @@
 # StandardsLint
 
-Multi-agency ICD/spec linter for the GCSP Multicultural flagship. Lint interface contracts covering **thermal**, **latency**, **connector derating**, and **autonomy** handoff against NASA NPR, ECSS, and JAXA heritage rule packs. Surface cross-profile conflicts and optionally score proposals for review readiness.
+Multi-agency ICD/spec linter for the GCSP Multicultural flagship. Lint interface contracts covering **thermal**, **latency**, **connector derating**, and **autonomy** handoff against NASA NPR, ECSS, JAXA, and ISRO heritage rule packs. Surface cross-profile conflicts and optionally score proposals for review readiness.
+
+> **Rule pack provenance:** All built-in profiles (`nasa_npr`, `ecss`, `jaxa_heritage`, `isro_heritage`) are **illustrative** rule packs styled after each agency's known heritage practices. They are **not** verbatim reproductions of published standards. Do not cite these YAML files as authoritative agency requirements.
 
 ## Install
 
@@ -88,7 +90,8 @@ standardslint/
 │   └── profiles/
 │       ├── nasa_npr.yaml
 │       ├── ecss.yaml
-│       └── jaxa_heritage.yaml
+│       ├── jaxa_heritage.yaml
+│       └── isro_heritage.yaml
 ├── examples/
 │   ├── rover_thermal.yaml
 │   ├── comms_latency.yaml
@@ -115,6 +118,10 @@ report = engine.lint(spec, ["nasa_npr", "ecss"])
 explainer = ConflictExplainer(engine)
 conflicts = explainer.explain(spec, ["all"])
 ```
+
+## Rubric calibration
+
+See [`docs/rubric_calibration.md`](docs/rubric_calibration.md) for how blocker/major/info severities and `ProposalRubric` weights encode cross-agency risk tolerance differences.
 
 ## License
 
