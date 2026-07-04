@@ -13,6 +13,7 @@ from standardslint.conflicts import ConflictExplainer
 from standardslint.engine import LintEngine, Severity
 from standardslint.parser import parse_spec_file
 from standardslint.proposal_rubric import ProposalRubric
+from standardslint.tutorial_report import format_tutorial_thermal_table, tutorial_summary
 
 
 def _format_finding(finding) -> str:
@@ -60,6 +61,10 @@ def lint_cmd(spec_path: Path, profiles: str, tutorial: bool, as_json: bool) -> N
             click.echo(json.dumps(payload, indent=2))
         else:
             click.echo(f"Tutorial lint: {spec.name}\n")
+            click.echo(tutorial_summary(reports))
+            click.echo()
+            click.echo(format_tutorial_thermal_table(spec, engine))
+            click.echo()
             for name, report in reports.items():
                 status = "PASS" if report.passed else "FAIL"
                 click.echo(
@@ -122,6 +127,7 @@ def conflicts_cmd(spec_path: Path, profiles: str, as_json: bool) -> None:
             click.echo(f"  Profiles: {', '.join(conflict.profiles)}")
             click.echo(f"  Constraints: {conflict.constraint_summary}")
             click.echo(f"  {conflict.explanation}")
+            click.echo(f"  Suggested resolution: {conflict.suggested_resolution}")
 
 
 @main.command("score")
