@@ -1,6 +1,10 @@
+# ILLUSTRATIVE RULE PACK — styled after JAXA heritage ICD practice; not a verbatim
+# reproduction of a published JAXA standard.
 profile: jaxa_heritage
 agency: JAXA
-description: JAXA heritage ICD thresholds from HTV and SLIM avionics practice
+description: >-
+  Illustrative JAXA heritage ICD thresholds from HTV and SLIM avionics practice;
+  not a verbatim reproduction of a published standard.
 rules:
   thermal:
     max_operating_temp_c:

@@ -1,6 +1,10 @@
+# ILLUSTRATIVE RULE PACK — styled after NASA NPR heritage practice; not a verbatim
+# reproduction of NPR 7120.5 or NPR 8715.3.
 profile: nasa_npr
 agency: NASA
-description: NPR 7120.5 and NPR 8715.3 heritage thermal, comms, and autonomy thresholds
+description: >-
+  Illustrative NPR 7120.5 / NPR 8715.3 heritage thermal, comms, and autonomy thresholds;
+  not a verbatim reproduction of a published standard.
 rules:
   thermal:
     max_operating_temp_c:

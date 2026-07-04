@@ -1,0 +1,64 @@
+# ILLUSTRATIVE RULE PACK — styled after ISRO heritage ICD practice (Chandrayaan/Gaganyaan
+# avionics interfaces). Not a verbatim reproduction of a published ISRO or DOS standard.
+profile: isro_heritage
+agency: ISRO
+description: >-
+  Illustrative ISRO heritage ICD thresholds in the style of known Chandrayaan/Gaganyaan
+  avionics practice; not a verbatim reproduction of a published standard.
+rules:
+  thermal:
+    max_operating_temp_c:
+      max: 72
+      severity: blocker
+      message: "ISRO heritage limits max operating temperature to 72 C for flight avionics LRU"
+    min_operating_temp_c:
+      min: -20
+      severity: major
+      message: "ISRO heritage requires qualification down to -20 C for lunar-transfer avionics"
+    thermal_margin_pct:
+      min: 18
+      severity: major
+      message: "ISRO heritage mandates >=18% thermal margin at qualification temperature"
+    heat_dissipation_w:
+      max: 42
+      severity: info
+      message: "ISRO heritage recommends <=42 W dissipation per LRU without dedicated radiator"
+  latency:
+    max_latency_ms:
+      max: 275
+      severity: blocker
+      message: "ISRO heritage critical command path must stay under 275 ms"
+    jitter_ms:
+      max: 30
+      severity: major
+      message: "ISRO heritage jitter budget <=30 ms on monitored links"
+    deadline_miss_rate_ppm:
+      max: 2
+      severity: major
+      message: "ISRO heritage allows <=2 ppm deadline miss rate on fault paths"
+  connector:
+    derating_factor:
+      min: 0.72
+      severity: blocker
+      message: "ISRO heritage connector derating factor must be >=0.72"
+    pin_count:
+      min: 8
+      severity: info
+      message: "ISRO heritage prefers >=8 pins for power/signal segregation"
+    current_per_pin_a:
+      max: 1.6
+      severity: major
+      message: "ISRO heritage limits current per pin to 1.6 A after derating"
+  autonomy:
+    handoff_timeout_s:
+      max: 22
+      severity: blocker
+      message: "ISRO heritage autonomy handoff must complete within 22 s"
+    human_override_latency_s:
+      max: 6
+      severity: blocker
+      message: "ISRO heritage human override must engage within 6 s"
+    fallback_mode:
+      allowed: ["safe_idle", "minimal_safe", "power_safe", "hold"]
+      severity: major
+      message: "ISRO heritage fallback mode must be a documented safe state"
